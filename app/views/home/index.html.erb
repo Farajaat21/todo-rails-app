@@ -1,0 +1,33 @@
+<div class="wrapper">
+  <div class="container">
+    <div class="left_side">
+      <div class="action-menu">
+        <h2>Quick Actions</h2>
+        <div class="action-buttons">
+          <button class="action-btn">Today's Tasks</button>
+          <button class="action-btn">Completed</button>
+          <button class="action-btn">Important</button>
+          <button class="action-btn">All Tasks</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="right_side">
+      <div class="new-task-form">
+        <%= form_with(model: Task.new, local: true) do |f| %>
+          <%= f.text_field :title, placeholder: "Enter a new task" %>
+          <%= f.submit "Add Task" %>
+        <% end %>
+      </div>
+
+      <div class="tasks-list">
+        <% @tasks.each do |task| %>
+          <div class="task-item">
+            <span><%= task.title %></span>
+            <%= button_to "Delete", task_path(task), method: :delete %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
